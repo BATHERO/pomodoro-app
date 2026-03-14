@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极简番茄钟</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>番茄钟</h1>
+        </header>
+        
+        <main>
+            <!-- 倒计时展示区 -->
+            <section class="timer-display">
+                <div class="timer-circle">
+                    <div class="timer-text" id="timer">25:00</div>
+                </div>
+            </section>
+            
+            <!-- 操作按钮区 -->
+            <section class="controls">
+                <button id="start-btn" class="btn btn-primary">开始</button>
+                <button id="pause-btn" class="btn btn-secondary" disabled>暂停</button>
+                <button id="reset-btn" class="btn btn-secondary">重置</button>
+                <button id="complete-btn" class="btn btn-success">完成</button>
+                <button id="interrupt-btn" class="btn btn-danger">中断</button>
+            </section>
+            
+            <!-- 计时记录展示区 -->
+            <section class="records">
+                <div class="records-header">
+                    <h2>计时记录</h2>
+                    <button id="clear-btn" class="btn btn-clear">清空记录</button>
+                </div>
+                <div class="records-list" id="records-list">
+                    <!-- 记录将通过JavaScript动态添加 -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // 注册Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./service-worker.js')
+                .then(function(registration) {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                })
+                .catch(function(error) {
+                    console.log('ServiceWorker registration failed: ', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
